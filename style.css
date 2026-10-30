@@ -1,0 +1,1065 @@
+/* snqn/style.css
+   Miniflux v2 in the SNQN 1.0.0 palette.
+   Paste into Settings > Custom CSS. Set Theme to "System - Sans Serif" so
+   dark mode follows the operating system. script.js is separate, see
+   README.md. */
+
+/* = 1. Palette
+   SNQN 1.0.0. base00 to base0F are the sixteen base tones.
+   base10 to base17 are the high-contrast accents. Light values come first,
+   then dark values. The operating system selects the light or dark palette.
+   Color shows state and has the same meaning as in snqn.nvim: blue is new,
+   gold is starred, pink is a comment, red is an error. Controls stay
+   neutral. */
+
+:root {
+  --snqn-base00: #fffbff;
+  --snqn-base01: #f9f5fa;
+  --snqn-base02: #e9dfec;
+  --snqn-base03: #796c7f;
+  --snqn-base04: #695b70;
+  --snqn-base05: #4c3f52;
+  --snqn-base06: #2c2230;
+  --snqn-base07: #18131a;
+  --snqn-base08: #bf2848;
+  --snqn-base09: #b8520c;
+  --snqn-base0A: #906b01;
+  --snqn-base0B: #006647;
+  --snqn-base0C: #2c6b9b;
+  --snqn-base0D: #6356ff;
+  --snqn-base0E: #8a57ae;
+  --snqn-base0F: #b53d81;
+  --snqn-base10: #970130;
+  --snqn-base11: #8e3c02;
+  --snqn-base12: #6d5002;
+  --snqn-base13: #024730;
+  --snqn-base14: #004e7e;
+  --snqn-base15: #4b35d6;
+  --snqn-base16: #722f9a;
+  --snqn-base17: #980165;
+
+  /* Roles. One tone drives one role in both modes, so a palette swap needs
+     no other change. base00 is the page, rows and controls sit one step above
+     it, and base02 is the hover and border step. */
+  --snqn-panel: var(--snqn-base00);
+  --snqn-card: var(--snqn-base01);
+  --snqn-card-hover: var(--snqn-base02);
+  --snqn-text: var(--snqn-base07);
+  --snqn-text-dim: var(--snqn-base05);
+  --snqn-text-faint: var(--snqn-base04);
+  --snqn-line: var(--snqn-base03);
+  --snqn-line-soft: var(--snqn-base02);
+  --snqn-link: var(--snqn-base0D);
+  --snqn-link-active: var(--snqn-base15);
+  --snqn-focus: var(--snqn-base0C);
+  --snqn-row-hover: color-mix(in srgb, var(--snqn-base01), var(--snqn-base02));
+  --snqn-new: var(--snqn-base15);
+  --snqn-star: var(--snqn-base0A);
+  --snqn-comment: var(--snqn-base0F);
+  --snqn-error: var(--snqn-base10);
+
+  /* Tunables */
+  --snqn-width: 960px;
+  --snqn-radius: 4px;
+  --snqn-title-size: 15px;
+  --snqn-title-weight: 500;
+  --snqn-meta-size: 12px;
+  --snqn-measure: 680px;
+  --snqn-cell: 28px;
+  --snqn-actions: 140px;
+  --snqn-actions-wide: 260px;
+  --snqn-font: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --snqn-mono: "Noto Sans Mono", ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+/* Dark mode follows the operating system. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --snqn-base00: #0c0a0d;
+    --snqn-base01: #18131a;
+    --snqn-base02: #2c2230;
+    --snqn-base03: #887a8f;
+    --snqn-base04: #918398;
+    --snqn-base05: #d8d0dc;
+    --snqn-base06: #f2ecf5;
+    --snqn-base07: #ffffff;
+    --snqn-base08: #e83a5b;
+    --snqn-base09: #ff8c6d;
+    --snqn-base0A: #feda6b;
+    --snqn-base0B: #58d49c;
+    --snqn-base0C: #8fbde5;
+    --snqn-base0D: #7777ff;
+    --snqn-base0E: #a67df1;
+    --snqn-base0F: #f282bc;
+    --snqn-base10: #f45d72;
+    --snqn-base11: #ffac95;
+    --snqn-base12: #ffecb4;
+    --snqn-base13: #81e4b3;
+    --snqn-base14: #aecfec;
+    --snqn-base15: #8b90fe;
+    --snqn-base16: #b694fb;
+    --snqn-base17: #fe9ccd;
+    color-scheme: dark;
+  }
+}
+
+/* = 2. Map the palette onto the Miniflux variables.
+   Miniflux styles tables, panels and alerts from these. */
+
+:root {
+  --font-family: var(--snqn-mono);
+  --body-color: var(--snqn-text);
+  --body-background: var(--snqn-panel);
+  --title-color: var(--snqn-text);
+  --link-color: var(--snqn-link);
+  --link-visited-color: var(--snqn-link-active);
+  --link-focus-color: var(--snqn-link-active);
+  --link-hover-color: var(--snqn-link-active);
+  --header-link-color: var(--snqn-text-dim);
+  --header-link-hover-color: var(--snqn-text);
+  --header-link-focus-color: var(--snqn-text);
+  --header-active-link-color: var(--snqn-text);
+  --header-list-border-color: var(--snqn-line-soft);
+  --logo-color: var(--snqn-text);
+  --logo-hover-color-span: var(--snqn-text);
+  --page-header-title-color: var(--snqn-text);
+  --page-header-title-border-color: transparent;
+  --item-border-color: var(--snqn-line-soft);
+  --item-padding: 0;
+  --item-title-link-font-weight: var(--snqn-title-weight);
+  --item-status-read-title-link-color: var(--snqn-text-faint);
+  --item-meta-focus-color: var(--snqn-text-faint);
+  --item-meta-li-color: var(--snqn-text-faint);
+  --entry-header-border-color: var(--snqn-line-soft);
+  --entry-header-title-link-color: var(--snqn-text);
+  --entry-content-color: var(--snqn-text);
+  --entry-content-code-color: var(--snqn-text);
+  --entry-content-code-background: var(--snqn-card);
+  --entry-content-code-border-color: var(--snqn-line-soft);
+  --entry-content-quote-color: var(--snqn-text-dim);
+  --input-border: 1px solid var(--snqn-line);
+  --input-background: var(--snqn-card);
+  --input-color: var(--snqn-text);
+  --input-focus-border-color: var(--snqn-focus);
+  --input-focus-box-shadow: 0 0 0 2px var(--snqn-focus);
+  --button-primary-border-color: var(--snqn-line);
+  --button-primary-background: var(--snqn-card-hover);
+  --button-primary-color: var(--snqn-text);
+  --panel-background: var(--snqn-panel);
+  --panel-border-color: var(--snqn-line);
+  --table-border-color: var(--snqn-line-soft);
+  --table-th-background: var(--snqn-card);
+  --table-th-color: var(--snqn-text-dim);
+  --table-tr-hover-background-color: var(--snqn-card-hover);
+  --table-tr-hover-color: var(--snqn-text);
+  --counter-color: var(--snqn-text-dim);
+
+  /* Surfaces that Miniflux otherwise paints from its own theme defaults. */
+  --hr-border-color: var(--snqn-line-soft);
+  --input-placeholder-color: var(--snqn-text-faint);
+  --input-focus-color: var(--snqn-text);
+  --button-primary-focus-border-color: var(--snqn-focus);
+  --button-primary-focus-background: var(--snqn-card-hover);
+  --panel-color: var(--snqn-text-dim);
+  --pagination-link-color: var(--snqn-text-dim);
+  --pagination-border-color: var(--snqn-line-soft);
+  --category-color: var(--snqn-text);
+  --category-background-color: var(--snqn-card);
+  --category-border-color: var(--snqn-line-soft);
+  --category-link-color: var(--snqn-text-dim);
+  --category-link-hover-color: var(--snqn-link);
+  --category-has-unread-background-color: var(--snqn-card);
+  --feed-has-unread-background-color: var(--snqn-card);
+  --feed-parsing-error-background-color: color-mix(in srgb, var(--snqn-base01), var(--snqn-base08) 12%);
+  --parsing-error-color: var(--snqn-text);
+  --entry-content-abbr-border-color: var(--snqn-line);
+  --entry-content-aside-border-color: var(--snqn-line);
+  --entry-content-font-family: var(--snqn-font);
+  --entry-enclosure-border-color: var(--snqn-line-soft);
+  --keyboard-shortcuts-li-color: var(--snqn-text-dim);
+  --alert-color: var(--snqn-text);
+  --alert-background-color: var(--snqn-card);
+  --alert-border-color: var(--snqn-line);
+  --alert-success-color: var(--snqn-text);
+  --alert-success-background-color: var(--snqn-card);
+  --alert-success-border-color: var(--snqn-base0B);
+  --alert-error-color: var(--snqn-text);
+  --alert-error-background-color: var(--snqn-card);
+  --alert-error-border-color: var(--snqn-base08);
+  --alert-info-color: var(--snqn-text);
+  --alert-info-background-color: var(--snqn-card);
+  --alert-info-border-color: var(--snqn-base0D);
+}
+
+/* = 3. Base
+   Every block shares one column. The entry header and the page header are
+   outside main, so each needs the width too. */
+
+body {
+  max-width: none;
+  margin: 0;
+  font: 13px/1.5 var(--snqn-mono);
+}
+
+main,
+section.entry,
+.page-header,
+.header nav {
+  width: 100%;
+  max-width: var(--snqn-width);
+  margin-inline: auto;
+  padding-inline: 12px;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+:is(a, button, select, summary):focus-visible {
+  outline: 2px solid var(--snqn-focus);
+  outline-offset: -2px;
+}
+
+/* = 4. Forms, dialogs and messages */
+
+:is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  padding: 4px 8px;
+  border: 1px solid var(--snqn-line);
+  border-radius: var(--snqn-radius);
+  background: var(--snqn-card);
+  color: var(--snqn-text);
+  font: 13px/20px var(--snqn-mono);
+}
+
+.button {
+  padding: 4px 12px;
+  border-radius: var(--snqn-radius);
+  font: 13px/20px var(--snqn-mono);
+}
+
+.button-danger {
+  border-color: var(--snqn-error);
+  background: var(--snqn-error);
+  color: var(--snqn-panel);
+}
+
+.button-danger:is(:hover, :focus) {
+  background: var(--snqn-base08);
+  color: var(--snqn-panel);
+}
+
+.button:disabled {
+  border-color: var(--snqn-line-soft);
+  background: var(--snqn-card);
+  color: var(--snqn-text-faint);
+}
+
+fieldset {
+  border: 1px solid var(--snqn-line-soft);
+  border-radius: var(--snqn-radius);
+}
+
+.form-section {
+  border-left: 1px solid var(--snqn-line-soft);
+}
+
+.form-help {
+  color: var(--snqn-text-faint);
+}
+
+.panel,
+.bookmarklet {
+  border-color: var(--snqn-line-soft);
+  border-radius: var(--snqn-radius);
+}
+
+body > .alert {
+  max-width: calc(var(--snqn-width) - 24px);
+  margin: 8px auto 0;
+}
+
+dialog {
+  height: auto;
+  max-height: 90vh;
+  margin: auto;
+  padding: 16px 24px;
+  border: 1px solid var(--snqn-line);
+  border-radius: var(--snqn-radius);
+  background: var(--snqn-card);
+  color: var(--snqn-text);
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--snqn-base00) 75%, transparent);
+}
+
+.btn-close-modal,
+.btn-close-modal:hover {
+  color: var(--snqn-text-dim);
+}
+
+#toast-msg {
+  padding: 6px 10px;
+  border: 1px solid var(--snqn-line);
+  border-radius: var(--snqn-radius);
+  background: var(--snqn-card-hover);
+  color: var(--snqn-text);
+}
+
+/* = 5. Menu */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--snqn-line-soft);
+  background: var(--snqn-panel);
+}
+
+.header .logo {
+  align-items: center;
+  line-height: 44px;
+}
+
+.header .logo :is(a, span) {
+  color: var(--snqn-text);
+  font-weight: 700;
+}
+
+.unread-counter-wrapper {
+  color: var(--snqn-new);
+}
+
+.error-feeds-counter-wrapper {
+  color: var(--snqn-error);
+}
+
+@media (min-width: 620px) {
+  .header nav {
+    align-items: center;
+  }
+
+  #header-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+    margin-left: auto;
+  }
+
+  #header-menu li {
+    display: flex;
+    padding: 0;
+  }
+
+  #header-menu .logout-form {
+    display: contents;
+  }
+
+  #header-menu :is(a, .logout-button) {
+    display: flex;
+    align-items: center;
+    gap: 1ch;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: var(--snqn-radius);
+    color: var(--snqn-text-dim);
+    font: 12px/1 var(--snqn-mono);
+  }
+
+  #header-menu :is(a, .logout-button):hover {
+    background: var(--snqn-card);
+    color: var(--snqn-text);
+  }
+
+  #header-menu .active > a[data-page] {
+    background: var(--snqn-card-hover);
+    color: var(--snqn-text);
+  }
+
+  #header-menu .icon {
+    display: none;
+  }
+}
+
+/* = 6. Page header */
+
+/* j and k: keep the current row clear of the sticky header and the fold. */
+article.item {
+  scroll-margin-block: 210px 90px;
+}
+
+.page-header {
+  position: sticky;
+  top: 45px;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  padding-block: 10px 8px;
+  background: var(--snqn-panel);
+}
+
+.page-header h1 {
+  margin: 0 auto 0 0;
+  border: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.page-header h1 span {
+  color: var(--snqn-text-faint);
+  font-weight: 400;
+}
+
+.page-header h1 a:is(:hover, :focus) {
+  color: var(--snqn-link-active);
+}
+
+.page-header nav {
+  order: 1;
+  flex: 1 0 100%;
+}
+
+/* = 7. Strips
+   A strip is a row of joined cells in one outline. Each cell draws a 1px line
+   into the gap around it, so the edges stay flush when the strip wraps. */
+
+.page-header ul,
+.page-footer ul,
+.entry-actions ul,
+.snqn-controls,
+.pagination > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  width: fit-content;
+  border: 1px solid var(--snqn-line-soft);
+  border-radius: var(--snqn-radius);
+  background: var(--snqn-card);
+  overflow: hidden;
+  list-style: none;
+}
+
+.page-header li,
+.page-footer li,
+.entry-actions li,
+.snqn-controls > *,
+.pagination > div > div {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  box-shadow: 0 0 0 1px var(--snqn-line-soft);
+}
+
+:is(.page-header, .page-footer, .entry-actions) li :is(a, button),
+.snqn-controls :is(select, button),
+.elevator {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--snqn-text-dim);
+  font: 11px/1 var(--snqn-mono);
+  cursor: pointer;
+}
+
+.snqn-controls select {
+  background: var(--snqn-card);
+}
+
+:is(.page-header, .page-footer, .entry-actions) li :is(a, button):is(:hover, :focus),
+.snqn-controls :is(select, button):hover,
+.elevator:hover {
+  background: var(--snqn-card-hover);
+  color: var(--snqn-text);
+}
+
+:is(.page-header, .page-footer, .entry-actions) .icon {
+  display: none;
+}
+
+.entry-actions a span {
+  text-decoration: none;
+}
+
+.page-footer {
+  margin: 8px 0;
+}
+
+/* = 8. Pagination
+   Miniflux puts the arrows outside the anchor. The overlay makes the whole
+   cell a link. */
+
+.pagination {
+  gap: 8px;
+  font-size: 11px;
+}
+
+.pagination > div:is(.pagination-prev, .pagination-next),
+.pagination > div:is(.pagination-backward, .pagination-forward) > div {
+  position: relative;
+  align-items: center;
+  gap: 1ch;
+  height: 26px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.pagination div > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.pagination div:has(> a):hover {
+  background: var(--snqn-card-hover);
+}
+
+.pagination .disabled {
+  color: var(--snqn-line);
+  opacity: 1;
+}
+
+.elevator {
+  flex: none;
+  margin-inline: auto;
+  border: 1px solid var(--snqn-line-soft);
+  border-radius: var(--snqn-radius);
+  background: var(--snqn-card);
+}
+
+/* If there is only one page, there is nothing to paginate. */
+.pagination-top:not(:has(a:not(.elevator))),
+.pagination:not(:has(a:not(.elevator))) > div {
+  display: none;
+}
+
+/* = 9. Lists
+   A list is one table. The actions are a column of cells, two rows high and
+   flush with the row, so the length of a title cannot move a button. */
+
+.items:has(> .item:not(.snqn-hidden)) {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid var(--snqn-line-soft);
+  border-radius: var(--snqn-radius);
+  background: var(--snqn-line-soft);
+  overflow: hidden;
+}
+
+article.item {
+  display: grid;
+  grid-template:
+    "title actions" 1fr
+    "info actions" 1fr / minmax(0, 1fr) var(--snqn-actions-wide);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--snqn-card);
+  contain-intrinsic-size: auto 57px;
+}
+
+article.item.entry-item {
+  grid-template-columns: minmax(0, 1fr) var(--snqn-actions);
+}
+
+article.item:hover {
+  background: var(--snqn-row-hover);
+}
+
+article.item.current-item {
+  padding: 0;
+  border: 0;
+  background: var(--snqn-row-hover);
+  box-shadow: inset 2px 0 0 var(--snqn-focus);
+}
+
+article.item > .item-header {
+  grid-area: title;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+article.item .item-title {
+  min-width: 0;
+}
+
+article.item .item-title a {
+  display: block;
+  overflow: hidden;
+  color: var(--snqn-text);
+  font-size: var(--snqn-title-size);
+  line-height: 24px;
+  text-overflow: ellipsis;
+}
+
+article.item.item-status-read .item-title a {
+  color: var(--snqn-text-faint);
+}
+
+article.item .item-title a:hover {
+  color: var(--snqn-link-active);
+}
+
+article.item .item-title img {
+  margin-right: 3px;
+  vertical-align: -3px;
+}
+
+/* The category is on the entry page and in the feed list. */
+.entry-item .category {
+  display: none;
+}
+
+.feed-entries-counter,
+.category-item-total {
+  color: var(--snqn-text-faint);
+  font-size: 12px;
+  line-height: 24px;
+}
+
+:is(.feed-has-unread, .category-has-unread) :is(.feed-entries-counter, .category-item-total) {
+  color: var(--snqn-new);
+}
+
+.category {
+  border-radius: var(--snqn-radius);
+  font-size: 11px;
+}
+
+article.item > .item-meta {
+  display: contents;
+}
+
+.item-meta .item-meta-info {
+  grid-area: info;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px;
+  overflow: hidden;
+  color: var(--snqn-text-faint);
+  font-size: var(--snqn-meta-size);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* Start the second line below the title text, not below the feed icon. */
+article.item:has(.item-title img) .item-meta-info {
+  padding-left: 40px;
+}
+
+.item-meta-info li {
+  display: flex;
+  gap: 1ch;
+}
+
+.item-meta-info li:not(:last-child)::after {
+  content: "\00b7";
+  margin-right: 1ch;
+  color: var(--snqn-line);
+}
+
+.item-meta-info a {
+  color: var(--snqn-text-dim);
+}
+
+.item-meta-info a:is(:hover, :focus) {
+  color: var(--snqn-link-active);
+}
+
+.parsing-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 4px 12px;
+  border-top: 1px solid var(--snqn-line-soft);
+}
+
+.parsing-error-count {
+  color: var(--snqn-error);
+}
+
+/* = 10. Row actions */
+
+.item-meta .item-meta-icons {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin: 0;
+  border-left: 1px solid var(--snqn-line-soft);
+  background: var(--snqn-line-soft);
+  list-style: none;
+}
+
+.item-meta-icons li {
+  flex: 1 0 calc(50% - 1px);
+  height: var(--snqn-cell);
+  margin: 0;
+  background: var(--snqn-card);
+}
+
+.entry-item .item-meta-icons li {
+  flex-basis: 0;
+}
+
+.entry-item .item-meta-icons .item-meta-icons-read {
+  flex-basis: 100%;
+}
+
+.item-meta-icons li :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  color: var(--snqn-text-dim);
+  font: 11px/1 var(--snqn-mono);
+}
+
+.item-meta-icons li :is(a, button):is(:hover, :focus) {
+  background: var(--snqn-card-hover);
+  color: var(--snqn-text);
+}
+
+.item-meta-icons a span {
+  text-decoration: none;
+}
+
+.item-meta-icons :is(.icon, .icon-label) {
+  margin: 0;
+}
+
+.item-meta-icons .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* An entry shows icons, with a label on the read button only. Feeds and
+   categories show labels. */
+:is(.feed-item, .category-item) .item-meta-icons .icon,
+.entry-item .item-meta-icons li:not(.item-meta-icons-read) .icon-label,
+.entry-item .item-meta-icons li:is(.item-meta-icons-share, .item-meta-icons-delete, :has([data-save-entry])) {
+  display: none;
+}
+
+/* Miniflux writes star, external link, comments. */
+.item-meta-icons-comments {
+  order: 1;
+}
+
+.item-meta-icons-external-url {
+  order: 2;
+}
+
+:is(.item-meta-icons, .entry-actions) [data-toggle-starred][data-value="star"] {
+  color: var(--snqn-star);
+}
+
+.item-meta-icons li.item-meta-icons-comments a {
+  color: var(--snqn-comment);
+}
+
+/* The script adds this class. */
+.entry-item.snqn-hidden {
+  display: none;
+}
+
+/* = 11. Question
+   Miniflux replaces a button with a question, "yes", a comma and "no". They
+   become three cells. The comma has no width, and the "no" cell covers it. */
+
+span.confirm {
+  display: inline-grid;
+  flex: 1 0 auto;
+  grid-template-columns: 1fr auto 0 auto;
+  align-items: center;
+  height: 26px;
+  padding-left: 10px;
+  border: 1px solid var(--snqn-line-soft);
+  border-radius: var(--snqn-radius);
+  background: var(--snqn-card);
+  color: var(--snqn-error);
+  font: 11px/1 var(--snqn-mono);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+li > span.confirm {
+  border: 0;
+  border-radius: 0;
+}
+
+span.confirm > button {
+  width: auto;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid var(--snqn-line-soft);
+  border-radius: 0;
+  background: var(--snqn-card);
+  color: var(--snqn-text-dim);
+  font: inherit;
+  text-transform: capitalize;
+}
+
+span.confirm > button:first-of-type {
+  margin-left: 10px;
+  color: var(--snqn-error);
+}
+
+span.confirm > button:is(:hover, :focus) {
+  background: var(--snqn-card-hover);
+  color: var(--snqn-text);
+}
+
+span.confirm > button:first-of-type:is(:hover, :focus) {
+  background: var(--snqn-error);
+  color: var(--snqn-panel);
+}
+
+.loading {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 10px;
+  color: var(--snqn-text-faint);
+  font: 11px/1 var(--snqn-mono);
+}
+
+/* In a list, the question stays in the cell of its button. The answers use the
+   other cell of the pair, so a double click on the button cannot confirm. */
+.item-meta-icons li:has(> :is(.confirm, .loading)) {
+  flex-basis: 100%;
+}
+
+.item-meta-icons li:nth-child(odd):has(+ li > :is(.confirm, .loading)),
+.item-meta-icons li:nth-child(odd):has(> :is(.confirm, .loading)) + li {
+  display: none;
+}
+
+.item-meta-icons li > :is(.confirm, .loading) {
+  width: 100%;
+  height: 100%;
+}
+
+.item-meta-icons li:nth-child(odd):not(:last-child) > .confirm {
+  grid-template-columns: minmax(max-content, calc(50% - 0.5px)) 1fr 0 1fr;
+  padding: 0;
+}
+
+.item-meta-icons li:nth-child(even) > .confirm {
+  grid-template-columns: 1fr 1fr minmax(max-content, calc(50% - 0.5px)) 0;
+  padding: 0;
+}
+
+.item-meta-icons li:not(:last-child:nth-child(odd)) > .confirm > button {
+  margin: 0;
+}
+
+.item-meta-icons li:nth-child(even) > .confirm > button {
+  order: -1;
+  border-right: 1px solid var(--snqn-line-soft);
+  border-left: 0;
+}
+
+/* After "no", Miniflux sets display: inline on the button. */
+.item-meta-icons li > button[style*="inline"] {
+  display: flex !important;
+}
+
+/* = 12. Entry page
+   The interface is monospace. The article is not: it is prose, and it gets a
+   line length for reading. */
+
+section.entry {
+  max-width: calc(var(--snqn-measure) + 24px);
+}
+
+.entry-content,
+.entry-enclosures,
+.pagination-entry-top,
+.pagination-entry-bottom {
+  max-width: var(--snqn-measure);
+  margin-inline: auto;
+}
+
+.entry header {
+  padding: 0;
+  border: 0;
+}
+
+.entry header h1 {
+  margin: 24px 0 12px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.entry header h1 a:is(:hover, :focus) {
+  color: var(--snqn-link-active);
+}
+
+.entry-actions {
+  margin-bottom: 12px;
+}
+
+.entry :is(.entry-meta, .entry-tags, .entry-external-link, .entry-date) {
+  margin: 4px 0;
+  color: var(--snqn-text-faint);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.entry-website a {
+  color: var(--snqn-text-dim);
+}
+
+.pagination-entry-bottom {
+  border: 0;
+}
+
+.entry-content {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.entry-content :is(h1, h2, h3, h4) {
+  margin-top: 28px;
+  font-family: var(--snqn-mono);
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.entry-content h1 {
+  font-size: 22px;
+}
+
+.entry-content h2 {
+  font-size: 19px;
+}
+
+.entry-content a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.entry-content :is(pre, code) {
+  border-radius: var(--snqn-radius);
+  font: 14px/1.5 var(--snqn-mono);
+}
+
+.entry-content pre {
+  padding: 10px 12px;
+}
+
+.entry-content :not(pre) > code {
+  padding: 1px 4px;
+}
+
+.entry-content :is(blockquote, dd) {
+  margin-left: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--snqn-line);
+  color: var(--snqn-text-dim);
+}
+
+.entry-content dt {
+  color: var(--snqn-text);
+}
+
+.entry-content figcaption {
+  color: var(--snqn-text-faint);
+  text-transform: none;
+}
+
+.entry-content figure img {
+  border-color: var(--snqn-line-soft);
+}
+
+.media-controls,
+.media-controls button {
+  font: 12px/20px var(--snqn-mono);
+}
+
+/* = 13. Narrow screens
+   Below 850px the menu can take two lines, so the page header must scroll. */
+
+@media (max-width: 850px) {
+  .page-header {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  article.item,
+  article.item.entry-item {
+    grid-template:
+      "title" auto
+      "info" auto
+      "actions" auto / minmax(0, 1fr);
+    contain-intrinsic-size: auto 96px;
+  }
+
+  article.item > .item-header {
+    padding-top: 8px;
+  }
+
+  article.item .item-title a {
+    display: flex;
+    white-space: normal;
+  }
+
+  article.item .item-title img {
+    flex: none;
+    margin: 4px 12px 0 0;
+  }
+
+  .item-meta .item-meta-info {
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+  }
+
+  .item-meta .item-meta-icons {
+    border-top: 1px solid var(--snqn-line-soft);
+    border-left: 0;
+  }
+
+  .item-meta-icons li {
+    height: 36px;
+  }
+
+  .entry-item .item-meta-icons .item-meta-icons-read {
+    flex: 2 0 0;
+  }
+}

@@ -68,7 +68,7 @@ Edit the values under `Tunables` in `style.css`. The color roles, for example `-
 <br/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/snqn/snqn/main/.github/assets/snqn_spacer.png" width="75%" />
+  <img src="https://raw.githubusercontent.com/snqn/snqn/HEAD/.github/assets/snqn_spacer.png" width="75%" />
 </p>
 
 <p align="center"><samp>Copyright © 2026-present SNQN</samp></p>
